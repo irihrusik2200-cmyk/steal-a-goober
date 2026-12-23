@@ -1,0 +1,87 @@
+<roblox version="4">
+  <Item class="Folder" referent="0">
+    <Properties>
+      <string name="Name">Remotes</string>
+    </Properties>
+    <Item class="RemoteFunction" referent="1">
+      <Properties>
+        <string name="Name">BuyGoober</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteFunction" referent="2">
+      <Properties>
+        <string name="Name">SellGoober</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteFunction" referent="3">
+      <Properties>
+        <string name="Name">BuyUpgrade</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteFunction" referent="4">
+      <Properties>
+        <string name="Name">BuyBoost</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteFunction" referent="5">
+      <Properties>
+        <string name="Name">Rebirth</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteFunction" referent="6">
+      <Properties>
+        <string name="Name">SaveSetting</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteFunction" referent="7">
+      <Properties>
+        <string name="Name">GoHome</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteFunction" referent="8">
+      <Properties>
+        <string name="Name">LockBase</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteFunction" referent="9">
+      <Properties>
+        <string name="Name">Bonk</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteFunction" referent="10">
+      <Properties>
+        <string name="Name">StudioTool</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteFunction" referent="11">
+      <Properties>
+        <string name="Name">StealBegin</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteFunction" referent="12">
+      <Properties>
+        <string name="Name">StealFinish</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteEvent" referent="13">
+      <Properties>
+        <string name="Name">Discover</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteEvent" referent="14">
+      <Properties>
+        <string name="Name">Notify</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteEvent" referent="15">
+      <Properties>
+        <string name="Name">Effect</string>
+      </Properties>
+    </Item>
+    <Item class="RemoteEvent" referent="16">
+      <Properties>
+        <string name="Name">Knockback</string>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>

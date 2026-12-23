@@ -1,0 +1,107 @@
+{
+  "name": "Steal_A_Goober",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "StreamingEnabled": false,
+        "FallenPartsDestroyHeight": -120,
+        "Gravity": 196.2
+      },
+      "Map": { "$path": "game/generated/Workspace_Map.rbxmx" },
+      "Conveyor": { "$path": "game/generated/Workspace_Conveyor.rbxmx" },
+      "Shops": { "$path": "game/generated/Workspace_Shops.rbxmx" },
+      "EventAreas": { "$path": "game/generated/Workspace_EventAreas.rbxmx" },
+      "Animated": { "$path": "game/generated/Workspace_Animated.rbxmx" },
+      "Bases": { "$path": "game/generated/Workspace_Bases.rbxmx" },
+      "SpawnLocations": { "$path": "game/generated/Workspace_SpawnLocations.rbxmx" }
+    },
+    "Players": {
+      "$className": "Players",
+      "$properties": {
+        "CharacterAutoLoads": false,
+        "MaxPlayersInternal": 8,
+        "PreferredPlayersInternal": 8,
+        "RespawnTime": 3
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Technology": "ShadowMap",
+        "Brightness": 2.4,
+        "ClockTime": 14.2,
+        "GeographicLatitude": 28,
+        "GlobalShadows": true,
+        "ShadowSoftness": 0.35,
+        "ExposureCompensation": 0.08,
+        "EnvironmentDiffuseScale": 0.65,
+        "EnvironmentSpecularScale": 0.5,
+        "Ambient": [0.54, 0.52, 0.66],
+        "OutdoorAmbient": [0.6, 0.68, 0.82],
+        "ColorShift_Top": [1.0, 0.96, 0.89],
+        "ColorShift_Bottom": [0.57, 0.65, 0.84]
+      },
+      "Sky": { "$path": "game/generated/Lighting_Sky.rbxmx" },
+      "Atmosphere": { "$path": "game/generated/Lighting_Atmosphere.rbxmx" },
+      "ColorCorrection": { "$path": "game/generated/Lighting_ColorCorrection.rbxmx" },
+      "Bloom": { "$path": "game/generated/Lighting_Bloom.rbxmx" },
+      "SunRays": { "$path": "game/generated/Lighting_SunRays.rbxmx" }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Shared": { "$path": "game/src/ReplicatedStorage/Shared" },
+      "Remotes": { "$path": "game/generated/ReplicatedStorage_Remotes.rbxmx" },
+      "World": { "$path": "game/generated/ReplicatedStorage_World.rbxmx" },
+      "Assets": { "$path": "game/generated/ReplicatedStorage_Assets.rbxmx" }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Main": { "$path": "game/src/ServerScriptService/Main.server.luau" },
+      "Services": { "$path": "game/src/ServerScriptService/Services" }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "BaseLevels": { "$path": "game/generated/ServerStorage_BaseLevels.rbxmx" },
+      "Tools": { "$path": "game/generated/ServerStorage_Tools.rbxmx" },
+      "Rival": { "$path": "game/generated/ServerStorage_Rival.rbxmx" }
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$properties": {
+        "ScreenOrientation": "LandscapeSensor"
+      },
+      "MainUI": { "$path": "game/generated/StarterGui_MainUI.rbxmx" }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$properties": {
+        "CharacterWalkSpeed": 20,
+        "CharacterJumpHeight": 8,
+        "CharacterUseJumpPower": false,
+        "CameraMaxZoomDistance": 95,
+        "CameraMinZoomDistance": 6,
+        "AutoJumpEnabled": true
+      },
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "ClientMain": { "$path": "game/src/StarterPlayer/StarterPlayerScripts/ClientMain.client.luau" },
+        "Controllers": { "$path": "game/src/StarterPlayer/StarterPlayerScripts/Controllers" },
+        "UI": { "$path": "game/src/StarterPlayer/StarterPlayerScripts/UI" }
+      }
+    },
+    "SoundService": {
+      "$className": "SoundService",
+      "$properties": {
+        "RespectFilteringEnabled": true
+      }
+    },
+    "TextChatService": {
+      "$className": "TextChatService",
+      "$properties": {
+        "ChatVersion": "TextChatService"
+      }
+    }
+  }
+}

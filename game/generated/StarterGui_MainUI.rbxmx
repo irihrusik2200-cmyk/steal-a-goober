@@ -1,0 +1,10 @@
+<roblox version="4">
+  <Item class="ScreenGui" referent="0">
+    <Properties>
+      <string name="Name">MainUI</string>
+      <bool name="ResetOnSpawn">false</bool>
+      <token name="ScreenInsets">1</token>
+      <token name="ZIndexBehavior">1</token>
+    </Properties>
+  </Item>
+</roblox>

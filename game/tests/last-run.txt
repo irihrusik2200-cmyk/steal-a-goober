@@ -1,0 +1,209 @@
+Date:  2026-12-22T21:26:15Z
+Place: 7e148fcd10bed340ac401b1e2101cf986ff2f210c15af745d2c16f001b7c862c  Steal_A_Goober.rbxlx
+Tools: Rojo 7.8.1, lune 0.11.2, luau-lsp 1.71.0
+
+##### PART 1: real tools on the real file (static checks)
+
+=== luau-lsp: types, requires, unknown members of all Luau files
+[INFO] Loading definitions file: @roblox - /tmp/tools/globalTypes.d.luau
+[WARN] client does not allow didChangeWatchedFiles registration - automatic updating on sourcemap changes disabled
+
+=== XML, referents, classes and properties against the Roblox API dump
+XML OK: 12493 instances, 111 references, 37 classes, all classes exist in the API dump
+Serialized names that are not public API (checked by hand): {'AttributesSerialize': ['Model', 'Part', 'TextLabel'], 'Color3uint8': ['Part', 'WedgePart'], 'NeedsPivotMigration': ['Model', 'Tool', 'Workspace'], 'Part0Internal': ['WeldConstraint'], 'Part1Internal': ['WeldConstraint'], 'shape': ['Part'], 'size': ['Part', 'SpawnLocation', 'WedgePart']}
+
+=== Place structure, embedded scripts equal to the sources, remotes
+59 scripts compiled and equal to their files, 12 RemoteFunctions connected on both sides
+PLACE AUDIT PASSED (7996 checks) | 20 Goobers (1468 parts) | Workspace: 5880 parts (Collide=754, Touch=1, Query=722, Shadow=3718)
+
+##### PART 2: emulated runs of the real scripts (NOT Roblox Studio)
+
+=== test-datastore
+DataStore tests
+  PASS  second server never gets a profile that is in use
+  PASS  both servers load in the same instant: exactly one wins
+  PASS  after the lock is released the second server loads the newest data
+  PASS  lock of a crashed server can be taken over once it has expired
+  PASS  final save runs after a slow autosave and wins
+  PASS  quick rejoin on the same server waits for the final save
+  PASS  leaving while the profile loads and coming back keeps saving alive
+  PASS  rejoin restores creatures, upgrades, collection and settings without duplicates
+  PASS  DataStore down while joining: temporary visit, nothing is read or written, progress returns later
+  PASS  profile in use: clear refusal, no base, no empty progress; also when errors follow
+  PASS  two Studio servers started in the same second never share a profile
+  PASS  killed server: refusal until the lock expires, then the last save is loaded
+  PASS  answers get lost while joining: own lock is recognised or cleaned up, nobody stays locked out
+  PASS  temporary and saved players cannot steal from each other
+  PASS  DataStore down while leaving: the final save is repeated until it works
+  PASS  a few failed requests are retried during play
+  PASS  lost answer after the final save cannot overwrite the next server
+  PASS  server that lost its lock can no longer write and ends the session
+  PASS  damaged data falls back to the previous good save
+  PASS  data written by a newer game version is left alone
+  PASS  shutdown waits for players that left a moment earlier
+  PASS  shutdown with a flaky DataStore still finishes in time
+  PASS  a finished theft is stored for both players within seconds
+  PASS  theft in progress is never stored as finished
+  PASS  Studio without DataStore access runs in temporary mode
+  PASS  Studio: one failed request does not switch off saving for everybody
+  PASS  random hopping between servers with latency and errors never loses progress
+DataStore: 27 passed, 0 failed (278 assertions) on Steal_A_Goober.rbxlx
+
+=== test-transfer
+Transfer tests
+        owner after a crash following write n: 0=owner 1=owner 2=owner 3=thief 4=thief 5=thief 6=thief
+  PASS  crash after every single write of a theft: always exactly one owner
+  PASS  one request goes wrong (failures) at any position of a theft
+  PASS  one request goes wrong (loseReplies) at any position of a theft
+  PASS  one request goes wrong (conflicts) at any position of a theft
+  PASS  owner, thief or both disconnect at any moment of the transfer
+  PASS  disconnect followed by a crash
+  PASS  owner opens his save elsewhere before a slow commit: both sides accept the first decision
+  PASS  one player cannot be saved: the theft is undone and nothing is stuck
+  PASS  transfer itself fails: the owner keeps the Goober, also when the code throws
+  PASS  a carried Goober whose thief disappeared from memory is released
+  PASS  until the decision nobody can sell, steal or rebirth the Goober away, and its place stays free
+  PASS  finished transfers leave no journal records and no memory behind
+  PASS  shutdown in the middle of a theft
+  PASS  a session that could not be restored completely is never saved
+  PASS  an error during cleanup does not prevent the final save
+  PASS  an error of one player does not stop saves and thefts of the others
+  PASS  damaged saves: best available data is used, the damaged original is kept
+  PASS  old save (schema 2, without keys) loads and gets keys
+        198 thefts, 21 crashed servers
+  PASS  chaos: 6 players, thefts, crashing servers, errors, lost answers (3 runs of 250 rounds)
+Transfer: 19 passed, 0 failed (3841 assertions) on Steal_A_Goober.rbxlx
+
+=== test-faults
+Fault injection tests
+        27 positions, 12 different functions failed once
+  PASS  grab: one failing call at every position
+        8 positions, 7 different functions failed once
+  PASS  thief dies: one failing call at every position
+        14 positions, 13 different functions failed once
+  PASS  thief leaves: one failing call at every position
+        15 positions, 14 different functions failed once
+  PASS  owner leaves: one failing call at every position
+        23 positions, 9 different functions failed once
+  PASS  shield closes: one failing call at every position
+        16 positions, 7 different functions failed once
+  PASS  bonk: one failing call at every position
+        28 positions, 8 different functions failed once
+  PASS  too slow: one failing call at every position
+        38 positions, 24 different functions failed once
+  PASS  reaches home, transfer is stored: one failing call at every position
+        59 positions, 26 different functions failed once
+  PASS  reaches home, both leave at once: one failing call at every position
+        13 positions, 8 different functions failed once
+  PASS  reaches home, saving fails, theft is undone: one failing call at every position
+        2 positions, 1 different functions failed once
+  PASS  reaches home, both saves stored, journal does not answer: one failing call at every position
+        51 positions, 26 different functions failed once
+  PASS  server shuts down while the theft is stored: one failing call at every position
+Faults: 12 passed, 0 failed (3647 assertions) on Steal_A_Goober.rbxlx
+
+=== test-steal
+Steal tests
+  PASS  own Goober cannot be stolen
+  PASS  locked base: refused at the start and when the shield closes during the hold
+  PASS  distance is checked at the start and at the end
+  PASS  hold time cannot be skipped and requests cannot be repeated
+  PASS  teleporting home right after the grab does not count
+  PASS  teleporting home later or in small hops does not count
+  PASS  honest run home works, also with every speed bonus and a lag spike
+  PASS  income moves to the new owner exactly
+  PASS  pushed out of a third base while carrying: theft goes on
+  PASS  thief dies: the Goober returns
+  PASS  thief needs too long: the Goober returns
+  PASS  thief is bonked: the Goober returns
+  PASS  thief leaves: the Goober returns and both saves are right
+  PASS  owner leaves: he keeps the Goober, the thief gets nothing
+  PASS  two thieves, one Goober
+  PASS  full base cannot steal, and a carried Goober keeps its reserved place
+  PASS  owner cannot sell a carried Goober; rebirth of the owner ends the theft
+  PASS  Studio test player with id -1 can steal from the bot
+  PASS  players appear directly on their own base
+  PASS  garbage sent to every remote is refused without script errors
+Steal: 20 passed, 0 failed (563 assertions) on Steal_A_Goober.rbxlx
+
+=== test-gameplay
+Gameplay tests
+  PASS  purchase: exact price, first free place, income, distance and money rules
+  PASS  income: every multiplier, paid once per second, capped
+  PASS  selling: half of the price, once, only own Goobers
+  PASS  hammer: reach, direction, stun, immunity, pause
+  PASS  shield: durations, pause, newbie protection, gate, battery
+  PASS  upgrades: exact prices, places, effects, limits
+  PASS  rebirth: requirements, what is lost and what stays
+        Rare or better on the belt: 13.4% normally, 25.9% in Rainbow Hour
+  PASS  events: schedule, effects and cleanup of all three
+  PASS  shop: speed soda, clover and both boxes
+  PASS  collection: counts, golden and rainbow marks, one card per new species
+  PASS  quests: the whole chain with exact rewards, then the endless ones
+  PASS  conveyor: always something affordable, rare guarantee, bounded, ends at the portal
+  PASS  going home, settings and invalid values
+  PASS  bot neighbour: moves in for a lonely player, restocks, shields, leaves when the server fills
+  PASS  a completely filled base comes back exactly after a rejoin
+Gameplay: 15 passed, 0 failed (1349 assertions) on Steal_A_Goober.rbxlx
+
+=== test-load
+Load tests (8 players)
+  PASS  eight simultaneous joins get eight bases, the bot makes room, a ninth player is turned away
+  PASS  eight players buy the same Goober at the same moment
+  PASS  all shields and all upgrades at the same moment
+  PASS  completely filled bases refuse purchases, boxes and thefts
+        highest number of Goobers on the belt: 16
+  PASS  conveyor stays bounded in every event
+        264 purchases, 126 finished or failed thefts, 50 rejoins; 630 DataStore requests, busiest minute 91, longest queue 0, dropped 0
+  PASS  ten minutes of random play with thefts, deaths, events, leaving and rejoining
+        1345 DataStore requests, busiest minute 158, longest queue 0, dropped 0
+        journal records left (thefts interrupted by a disconnect): 1
+        195 sales, 200 upgrades, 226 full, 243 thefts, 281 purchases, 40 rejoins, 4434 cheats, 52 deaths
+  PASS  100 rounds: all eight act in the same moment, bases fill up, cheats and DataStore errors in between
+  PASS  nothing is left behind after 80 visits
+Load: 8 passed, 0 failed (488547 assertions) on Steal_A_Goober.rbxlx
+
+=== test-client-load
+Client load
+        phone 844x390: 24050 parts, 99 lights and 96 particle emitters exist in the world
+          60 fps own base    avg 1075  max 1508 parts/frame   64504 /s | full detail  81 of 173, 3192 details resting, 14 emitters, 10 lights on
+          60 fps plaza       avg  979  max 1852 parts/frame   58768 /s | full detail  82 of 174, 3192 details resting,  5 emitters, 10 lights on
+          60 fps high above  avg  981  max 1530 parts/frame   58884 /s | full detail  59 of 173, 3890 details resting,  3 emitters, 10 lights on
+          30 fps own base    avg  751  max  866 parts/frame   22531 /s | full detail  37 of 174, 4834 details resting,  5 emitters, 10 lights on
+          30 fps plaza       avg 1042  max 1214 parts/frame   31268 /s | full detail  37 of 174, 4824 details resting,  3 emitters, 10 lights on
+          30 fps high above  avg  689  max  849 parts/frame   20674 /s | full detail   0 of 174, 5985 details resting,  3 emitters, 10 lights on
+          20 fps own base    avg  782  max  916 parts/frame   15645 /s | full detail  33 of 174, 4922 details resting,  5 emitters, 10 lights on
+          20 fps plaza       avg 1215  max 1347 parts/frame   24304 /s | full detail  34 of 175, 4861 details resting,  5 emitters, 10 lights on
+          20 fps high above  avg  743  max  903 parts/frame   14869 /s | full detail   0 of 175, 6016 details resting,  5 emitters, 10 lights on
+        phone 844x390, Low detail: 23791 parts, 99 lights and 91 particle emitters exist in the world
+          30 fps own base    avg  446  max  617 parts/frame   13397 /s | full detail  13 of 174, 5464 details resting,  1 emitters,  6 lights on
+          30 fps plaza       avg  553  max  755 parts/frame   16604 /s | full detail   8 of 174, 5633 details resting,  1 emitters,  6 lights on
+          30 fps high above  avg  427  max  550 parts/frame   12811 /s | full detail   0 of 174, 5935 details resting,  1 emitters,  3 lights on
+        PC 1280x720: 23872 parts, 99 lights and 95 particle emitters exist in the world
+          60 fps own base    avg 1617  max 3246 parts/frame   97054 /s | full detail 173 of 173,    0 details resting, 14 emitters, 28 lights on
+          60 fps plaza       avg 2059  max 3161 parts/frame  123542 /s | full detail 174 of 174,    0 details resting,  8 emitters, 26 lights on
+          60 fps high above  avg 2314  max 3182 parts/frame  138890 /s | full detail 173 of 173,    0 details resting,  5 emitters, 24 lights on
+  PASS  160 Goobers on 8 full bases: work per frame (operation counts, not FPS)
+  PASS  graphics settings work separately; a device that stays slow loses shadows first
+  PASS  static parts stay exactly where a full update would put them
+  PASS  distant details rest and come back completely
+        8 frame loops; open connections 384 -> 384
+  PASS  long session: models, loops and listeners do not pile up
+Client load: 5 passed, 0 failed (7484 assertions) on Steal_A_Goober.rbxlx
+
+=== simulate-game
+57 ModuleScripts loaded through require without errors
+End-to-end run finished: 173 assertions, 0 script errors
+
+##### SUMMARY
+Emulated test scenarios: 106 passed, 0 failed (505709 assertions)
+XML OK: 12493 instances, 111 references, 37 classes, all classes exist in the API dump
+59 scripts compiled and equal to their files, 12 RemoteFunctions connected on both sides
+PLACE AUDIT PASSED (7996 checks) | 20 Goobers (1468 parts) | Workspace: 5880 parts (Collide=754, Touch=1, Query=722, Shadow=3718)
+57 ModuleScripts loaded through require without errors
+End-to-end run finished: 173 assertions, 0 script errors
+Failed suites: 0
+
+real	2m46.705s
+user	2m44.937s
+sys	0m1.382s

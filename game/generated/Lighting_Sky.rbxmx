@@ -1,0 +1,11 @@
+<roblox version="4">
+  <Item class="Sky" referent="0">
+    <Properties>
+      <string name="Name">Sky</string>
+      <bool name="CelestialBodiesShown">true</bool>
+      <float name="MoonAngularSize">11</float>
+      <int name="StarCount">1200</int>
+      <float name="SunAngularSize">18</float>
+    </Properties>
+  </Item>
+</roblox>

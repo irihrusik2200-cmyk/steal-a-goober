@@ -1,0 +1,9 @@
+<roblox version="4">
+  <Item class="SunRaysEffect" referent="0">
+    <Properties>
+      <string name="Name">SunRays</string>
+      <float name="Intensity">0.06</float>
+      <float name="Spread">0.6</float>
+    </Properties>
+  </Item>
+</roblox>

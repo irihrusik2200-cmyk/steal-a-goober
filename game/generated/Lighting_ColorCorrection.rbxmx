@@ -1,0 +1,15 @@
+<roblox version="4">
+  <Item class="ColorCorrectionEffect" referent="0">
+    <Properties>
+      <string name="Name">ColorCorrection</string>
+      <float name="Brightness">0.02</float>
+      <float name="Contrast">0.08</float>
+      <float name="Saturation">0.12</float>
+      <Color3 name="TintColor">
+        <R>1</R>
+        <G>1</G>
+        <B>1</B>
+      </Color3>
+    </Properties>
+  </Item>
+</roblox>

@@ -1,0 +1,21 @@
+<roblox version="4">
+  <Item class="Atmosphere" referent="0">
+    <Properties>
+      <string name="Name">Atmosphere</string>
+      <Color3 name="Color">
+        <R>0.74509805</R>
+        <G>0.89411765</G>
+        <B>1</B>
+      </Color3>
+      <Color3 name="Decay">
+        <R>0.5686275</R>
+        <G>0.7647059</G>
+        <B>0.9607843</B>
+      </Color3>
+      <float name="Density">0.24</float>
+      <float name="Glare">0</float>
+      <float name="Haze">0.8</float>
+      <float name="Offset">0.15</float>
+    </Properties>
+  </Item>
+</roblox>

@@ -1,0 +1,7 @@
+// Run from the project root: node game/tests/visual/occl.mjs. Share of sight lines to the conveyor that lamps and sign posts block.
+import fs from 'fs'; const S=JSON.parse(fs.readFileSync('./game/generated/world-spec.json')); const {CF}=await import('../../build/lib/cframe.mjs');
+const get=n=>S.map.groups.find(g=>g.name===n).parts;
+const run=shift=>{const boxes=[...get('Lamps'),...get('Signs')].map(p=>{const c=new CF(p.cf.slice(0,3),p.cf.slice(3));c.p=[c.p[0],c.p[1]-(p.size[1]>9||p.size[0]>9||c.p[1]<2?0:shift),c.p[2]];return{i:c.inverse(),h:p.size.map(v=>v/2),e:p.shape==='block'?1:.85}});
+ const res={};for(const [name,rs] of [['inside own base (r 74-92)',[74,80,86,92]],['at the gate path (r 64-70)',[64,67,70]],['outer plaza (r 50-60)',[50,55,60]]]){let hit=0,n=0;for(let b=0;b<8;b++)for(const r of rs)for(const off of [-3,0,3])for(const y of [7,8,9,10])for(let k=-3;k<=3;k++)for(const ty of [2,4,6]){const a=b*Math.PI/4,o=off/r,eye=[r*Math.cos(a+o),y,r*Math.sin(a+o)],t=a+k*.28,to=[34*Math.cos(t),ty,34*Math.sin(t)];n++;
+  if(boxes.some(q=>{const p=q.i.point(eye),e=q.i.point(to);let t0=0,t1=1;for(let j=0;j<3;j++){const d=e[j]-p[j],h=q.h[j]*q.e;if(Math.abs(d)<1e-9){if(Math.abs(p[j])>h)return false;continue}let u=(-h-p[j])/d,v=(h-p[j])/d;if(u>v)[u,v]=[v,u];t0=Math.max(t0,u);t1=Math.min(t1,v);if(t0>t1)return false}return true}))hit++}res[name]=(100*hit/n).toFixed(1)+'%'}return res};
+console.log('old heights',run(3.2));console.log('new heights',run(0));
